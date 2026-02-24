@@ -1,0 +1,9 @@
+uvicorn
+fastapi
+pillow
+easyocr
+kafka-python
+requests
+pymongo
+python-dotenv
+requests
