@@ -14,9 +14,11 @@ port = os.getenv("KAFKA_PORT")
 
 class KafkaService:
     def __init__(self):
-        self.producer = KafkaProducer(bootstrap_servers=f"{host}:{port}",
-        max_request_size= 5*1024*1024,
-        value_serializer=lambda v: json.dumps(v, default=str).encode('utf-8')) 
+        self.producer = KafkaProducer(
+            bootstrap_servers=f"{host}:{port}",
+            max_request_size= 5*1024*1024,
+            value_serializer=lambda v: json.dumps(v, default=str).encode('utf-8')
+            ) 
           
     def on_send_success(self, record_metadata):
         print(record_metadata.topic)

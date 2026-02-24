@@ -73,12 +73,12 @@ services:
   
 
 
-    cleaning_consumer:
-      build: cleaning_consumer
-      environment:
-        KAFKA_SERVICE: kafka
-        KAFKA_PORT: 9092
-        
+  cleaning_consumer:
+    build: cleaning_consumer
+    environment:
+      KAFKA_SERVICE: kafka
+      KAFKA_PORT: 9092
+
 
 volumes:
   kafka_kraft:

@@ -3,7 +3,7 @@ import os
 
 from dotenv import load_dotenv
 from asyncio import log
-from kafka import KafkaProducer
+from kafka import KafkaProducer 
 
 load_dotenv()
 
@@ -15,9 +15,10 @@ kafka_uri = f"{host}:{port}"
 
 class KafkaService:
     def __init__(self):
-        self.producer = KafkaProducer(bootstrap_servers=kafka_uri,
-        max_request_size= 5*1024*1024,
-        value_serializer=lambda v: json.dumps(v, default=str).encode('utf-8')) 
+        self.producer = KafkaProducer(
+            bootstrap_servers=kafka_uri,
+            max_request_size= 5*1024*1024, 
+            value_serializer=lambda v: json.dumps(v, default=str).encode('utf-8')) 
           
     def on_send_success(self, record_metadata):
         print(record_metadata.topic)

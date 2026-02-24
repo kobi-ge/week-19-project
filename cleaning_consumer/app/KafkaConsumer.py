@@ -1,4 +1,4 @@
-from kafka import KafkaConsumer
+from kafka import KafkaConsumer 
 import json
 import time
 import os
@@ -12,6 +12,7 @@ def get_from_kafka():
         try:
             consumer = KafkaConsumer(
                 'raw',
+                group_id= "team-raw", 
                 bootstrap_servers=kafka_uri,
                 auto_offset_reset='earliest',
                 enable_auto_commit=False,
