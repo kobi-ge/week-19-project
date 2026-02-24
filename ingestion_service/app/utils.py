@@ -1,8 +1,9 @@
 from PIL import Image, UnidentifiedImageError
 import easyocr
 import os
-from main import logging
 import requests
+import logging 
+import uuid
 
 
 class ImageService:
@@ -27,24 +28,45 @@ class ImageService:
                 "img_width_size": img_size[0],
                 "img_height_size": img_size[1],
                 "img_format": img_format,
-                "img_bytes_size": img_bytes_size
+                "img_bytes_size": img_bytes_size,
+                "imd_id": str(uuid.uuid4())
             }
         except UnidentifiedImageError as e:
             logging.ERROR(e)
     
-    def get_img_bytes(image_path: str):
+    def get_img_bytes(self, image_path: str):
         try:
-            img = Image.open(image_path)
-            img_bytes = img.tobytes()
-            return img_bytes
-        except UnidentifiedImageError as e:
+            with open(image_path, "rb") as file:
+                return file.read()
+        except Exception as e:
             logging.ERROR(e)
 
-class SendToMonogLoader:
-    def send(data):
-        url = os.getenv("MONGODB_LOADER_URL")
-        try:
-            requests.post(url=url, data=data)
-        except requests.exceptions.RequestException as e:
-            logging.ERROR(e)
-            
+    def get_data_for_kafka(self, file_path):
+        data = {
+            "text": self.read_from_image(file_path),
+            "metadata": self.get_metadata(file_path)
+        }
+        return data
+        
+
+
+
+
+
+def send(data):
+    host = os.getenv("MONGO_LOADER_HOST")
+    port = int(os.getenv("MONGO_LOADER_PORT"))
+    url = f"http://{host}:{port}/send_to_mongo"
+    try:
+        requests.post(url=url, data=data)
+        return "success"
+    except requests.exceptions.RequestException as e:
+        logging.ERROR(e)
+
+
+logger = logging.getLogger(__name__)
+def main():
+    logging.basicConfig(filename='myapp.log', level=logging.INFO)
+    logger.info('Started')
+
+    logger.info('Finished')

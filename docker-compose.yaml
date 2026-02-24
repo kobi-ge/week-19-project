@@ -47,6 +47,31 @@ services:
       retries: 3
       start_period: 30s
 
+  ingestion:
+    build: ingestion_service
+    ports:
+    - 8000:8000
+    environment:
+      KAFKA_SERVICE: kafka
+      KAFKA_PORT: 9092
+      HOST: mongo
+      PORT: 27017
+      USER: kodi
+      PASSWORD: word
+      MONGO_LOADER_HOST: mongo_db_loader
+      MONGO_LOADER_PORT: 8001
+
+  mongo_db_loader:
+    build: mongo_db_loader
+    ports:
+    - 8001:8001
+    environment:
+      HOST: mongo
+      PORT: 27017
+      USER: kodi
+      PASSWORD: word
+  
+
 
 
 volumes:
