@@ -13,7 +13,7 @@ def get_file_path(file):
 
 
 
-def manager():
+def run():
     image_service = ImageService()
     producer = KafkaService()
     directory = os.fsencode("data")
@@ -29,7 +29,5 @@ def manager():
         image_bytes = image_service.get_img_bytes(file_path)
         result = send(image_bytes)
         print(result)
-
-
 
 

@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from dotenv import load_dotenv
 
-from data_loader import manager
+from data_loader import run
 
 
 load_dotenv()
@@ -14,7 +14,7 @@ def health_check():
 
 @app.post("/start")
 def start_process():
-    manager()
+    run()
     return {"status": "program started"}
 
 
